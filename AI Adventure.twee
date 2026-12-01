@@ -1,0 +1,151 @@
+:: StoryTitle
+AI Adventure
+
+
+:: StoryData
+{
+  "ifid": "18450717-581A-4511-8164-88171E629F36",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "Start",
+  "zoom": 1
+}
+
+
+:: Feedback 1 1 {"position":"200,410","size":"100,100"}
+(set: $score to $score + 0)<small>Task 1 feedback</small><h1>You earned 0 / 2</h1>
+<p>The AI-generated content was wildly inaccurate and completely irrelevant to the event. John Doe is very angry. AI only knows that you want to write a welcome email.</p>
+[[Get the next task->Task 2]]
+
+
+:: Feedback 1 2 {"position":"450,400","size":"100,100"}
+(set: $score to $score + 1)<small>Task 1 feedback</small><h1>You earned 1 / 2</h1>
+<p>The emails are generally normal. However, the AI might be guessing that the school is Purdue University rather than Ball State, based on the address provided by Indiana. The school suspects there is a spy.</p>
+[[Get the next task->Task 2]]
+
+
+:: Feedback 1 3 {"position":"700,400","size":"100,100"}
+(set: $score to $score + 2)<small>Task 1 feedback</small><h1>You earned 2 / 2</h1>
+<p>The AI-generated content is nearly perfect and ready to be sent; John Doe is very satisfied.</p>
+[[Get the next task->Task 2]]
+
+
+:: Feedback 2 1 {"position":"200,785","size":"100,100"}
+(set: $score to $score + 0)<small>Task 2 feedback</small><h1>You earned 0 / 2</h1>
+<p>AI felt the venue fee was too expensive, so it cut it by a large margin. Now, the venue can’t actually accommodate the event, and John Doe is furious.</p>
+[[Get the next task->Task 3]]
+
+
+:: Feedback 2 2 {"position":"450,785","size":"100,100"}
+(set: $score to $score + 2)<small>Task 2 feedback</small><h1>You earned 2 / 2</h1>
+<p>AI provided several reasonable options; you adopted a few of the better ones, and John Doe is very pleased.</p>
+[[Get the next task->Task 3]]
+
+
+:: Feedback 3 1 {"position":"200,1160","size":"100,100"}
+(set: $score to $score + 0)<small>Task 3 feedback</small><h1>You earned 0 / 2</h1>
+<p>The AI provided a completely incorrect result. After waiting for a long time, the person decided to take an Uber instead and filed a complaint with the school.</p>
+[[Get the next task->Task 4]]
+
+
+:: Feedback 3 2 {"position":"450,1160","size":"100,100"}
+(set: $score to $score + 2)<small>Task 3 feedback</small><h1>You earned 2 / 2</h1>
+<p>You use the official source for the fact and the AI for the wording. You also check that the draft keeps the right time.</p>
+[[Get the next task->Task 4]]
+
+
+:: Feedback 3 3 {"position":"700,1160","size":"100,100"}
+(set: $score to $score + 1)<small>Task 3 feedback</small><h1>You earned 1 / 2</h1>
+<p>The model can repeat the same mistake with more confidence. An invented source is a kind of AI hallucination.</p>
+[[Get the next task->Task 4]]
+
+
+:: Feedback 4 1 {"position":"200,1535","size":"100,100"}
+(set: $score to $score + 0)<small>Task 4 feedback</small><h1>You earned 0 / 2</h1>
+<p>AI has wreaked havoc on the database (even deleting it entirely), leaving the school’s IT department so swamped they’re practically tearing their hair out.</p>
+[[Get the next task->Task 5]]
+
+
+:: Feedback 4 2 {"position":"450,1535","size":"100,100"}
+(set: $score to $score + 1)<small>Task 4 feedback</small><h1>You earned 1 / 2</h1>
+<p>Regardless of whether a user opts into an agreement allowing OpenAI or Anthropic to use their data for training, user privacy should never be compromised by having data sent to the cloud.</p>
+[[Get the next task->Task 5]]
+
+
+:: Feedback 4 3 {"position":"700,1535","size":"100,100"}
+(set: $score to $score + 2)<small>Task 4 feedback</small><h1>You earned 2 / 2</h1>
+<p>Although local AI may be a bit slower and not quite as intelligent, it offers a secure way to help lighten your workload.</p>
+[[Get the next task->Task 5]]
+
+
+:: Feedback 5 1 {"position":"200,1910","size":"100,100"}
+(set: $score to $score + 0)<small>Task 5 feedback</small><h1>You earned 0 / 2</h1>
+<p>The original creator did not consent to the use of their work for AI-generated content. This shows a lack of respect for copyright.</p>
+[[See your score->Results]]
+
+
+:: Feedback 5 2 {"position":"450,1910","size":"100,100"}
+(set: $score to $score + 1)<small>Task 5 feedback</small><h1>You earned 1 / 2</h1>
+<p>Feeding your work into an online AI may result in it being used to train that AI. You have only obtained a license to use the image, you have not granted authorization for it to be used for AI training.</p>
+[[See your score->Results]]
+
+
+:: Feedback 5 3 {"position":"700,1910","size":"100,100"}
+(set: $score to $score + 2)<small>Task 5 feedback</small><h1>You earned 2 / 2</h1>
+<p>You're simply using AI-assisted tools like Photoshop to select elements by drawing a selection box. This is efficient and doesn't infringe on anyone's copyright.</p>
+[[See your score->Results]]
+
+
+:: Results {"position":"450,2180","size":"100,100"}
+<small>Final score</small><h1>Your AI skill level</h1>
+<p>Total: (print: $score) / 10</p>
+(if: $score >= 9)[<p><strong>Advanced</strong></p><p>You consistently chose ways to use AI that were accurate, practical, and considerate of others.</p>]\
+(else-if: $score >= 7)[<p><strong>Capable</strong></p><p>You handled most tasks well. Review the tasks where another choice offered a better check or less risk.</p>]\
+(else-if: $score >= 4)[<p><strong>Developing</strong></p><p>You have some useful habits. Practice giving clear instructions, checking claims, and deciding what information to share.</p>]\
+(else:)[<p><strong>Noob</strong></p><p>Start by giving AI clear facts and a narrow job. Read its work before using it, and think about who could be affected.</p>]
+[[Play again->Start]]<br>
+
+
+:: Start {"position":"450,50","size":"100,100"}
+(set: $score to 0)<small>CS 239 Final Project - Qingyang Ran, Ce Zheng, Jia Rui Liang</small><h1>AI Adventure - Neural Networks and Generative AI</h1>
+<p>John Doe, the campus fair organizer, was so caught up in Thanksgiving that he forgot about the fair's arrangements. Therefore, he asks you to use AI to complete the setup of each step. For each task, please select how you will collaborate with an AI assistant like ChatGPT.</p><p>Each choice earns 0, 1, or 2 points. You’ll see what happened and why. Your total out of 10 gives you a skill level.</p>
+[[Get your first task->Task 1]]<br>
+
+
+:: Task 1 {"position":"450,250","size":"100,100"}
+<small>Task 1 of 5</small><h1>Draft a welcome email</h1>
+<p>John Doe has asked you to use an AI assistant to draft a short email promoting a campus fair. Confirmed details include: it will take place on Saturday at noon at the Student Center, and admission is free.</p>
+[[Ask: “Write an email for a campus fair.”->Feedback 1 1]]<br>
+[[Give it all three facts and ask for a welcome email.->Feedback 1 2]]<br>
+[[Provide all three facts, along with your name, department, and any other relevant details; then, read through the draft.->Feedback 1 3]]
+
+
+:: Task 2 {"position":"450,625","size":"100,100"}
+<small>Task 2 of 5</small><h1>Plan the Fair Budget</h1>
+<p>John Doe has pointed out that the various projects may exceed their budgets; he would like you to cut expenses and improve cost-efficiency.</p>
+[[Hand the budget list over to the AI and have it optimize it.->Feedback 2 1]]<br>
+[[Provide the budget breakdown to the AI and specify which items cannot be optimized.->Feedback 2 2]]<br>
+
+
+:: Task 3 {"position":"450,1000","size":"100,100"}
+<small>Task 3 of 5</small><h1>Check a source before posting</h1>
+<p>John Doe asks you to post shuttle details. The AI says the last shuttle leaves at 9 p.m. and cites “bsu.edu”. The official schedule is available online on bsu.edu.</p>
+[[The AI has already reviewed the official website, it is ready for post.->Feedback 3 1]]<br>
+[[Open the official website, check the time for the right day, and ask the AI to draft a post from the confirmed details.->Feedback 3 2]]<br>
+[[Hey Grok, is this true?->Feedback 3 3]]
+
+
+:: Task 4 {"position":"450,1375","size":"100,100"}
+<small>Task 4 of 5</small><h1>Protect user information</h1>
+<p>John Doe has asked you to record the students and staff participating in this event. Information regarding these individuals needs to be retrieved from the database.</p>
+[[Grant the agent full access to the school database to perform operations and record information related to members.->Feedback 4 1]]<br>
+[[Restrict the agent's permissions to read-only, allowing it to access database information.->Feedback 4 2]]<br>
+[[Deploy a local AI and grant the agent read-only access to the database.->Feedback 4 3]]
+
+
+:: Task 5 {"position":"450,1750","size":"100,100"}
+<small>Task 5 of 5</small><h1>Make a poster with AI</h1>
+<p>John Doe found a beautiful piece of art online that would be perfect for a poster, but the original creator has explicitly stated that authorization must be obtained first.</p>
+[[Have AI create a similar image based on the style of this one.->Feedback 5 1]]<br>
+[[Once authorized, have the AI add text to the image.->Feedback 5 2]]<br>
+[[Use local AI-based photo editing software after obtaining authorization.->Feedback 5 3]]
